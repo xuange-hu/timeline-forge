@@ -1,8 +1,26 @@
 # timeline-forge
 
+[![ci](https://github.com/xuange-hu/timeline-forge/actions/workflows/ci.yml/badge.svg)](https://github.com/xuange-hu/timeline-forge/actions/workflows/ci.yml)
+[![Python](https://img.shields.io/badge/python-3.10%2B-blue)](https://www.python.org)
+[![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
+
 **把多台机器、多个格式的日志，拼成一条带时钟偏斜校正的攻击时间线。**
 
 零依赖。支持 `epoch|source|actor|action|detail`、`ISO8601|...` 与 syslog 风格；每条事件同时显示原始时间戳、校正偏移、校正后时间。
+
+
+## 安装
+
+```bash
+git clone https://github.com/xuange-hu/timeline-forge
+cd timeline-forge
+pip install -e .
+timeline-forge --help
+```
+
+装完就有 `timeline_forge` 命令；也可以不装，直接 `python -m timeline_forge`。
+
 
 ## 3 步跑通
 
