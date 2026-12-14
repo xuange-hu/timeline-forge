@@ -19,7 +19,7 @@ pip install -e .
 timeline-forge --help
 ```
 
-装完就有 `timeline_forge` 命令；也可以不装，直接 `python -m timeline_forge`。
+装完就有 `timeline-forge` 命令；也可以不装，直接 `python -m timeline_forge`（模块名是下划线，命令名是连字符）。
 
 
 ## 3 步跑通
@@ -27,17 +27,26 @@ timeline-forge --help
 ```bash
 printf '1702163520.000|auth|alice|sudo|sudo su\n1702163525.000|auth|alice|exec|whoami\n' > /tmp/auth.log
 printf '1702163522.000|web|bob|HTTP|GET /admin\n' > /tmp/web.log
-python -m timeline-forge --log auth=/tmp/auth.log --log web=/tmp/web.log
-python -m timeline-forge --log auth=/tmp/auth.log --log web=/tmp/web.log --correct-skew --anchor auth --format json
+python -m timeline_forge --log auth=/tmp/auth.log --log web=/tmp/web.log
+python -m timeline_forge --log auth=/tmp/auth.log --log web=/tmp/web.log --correct-skew --anchor auth --format json
 ```
 
 真实输出：
 
 ```
 timeline-forge: 3 event(s)
-  #01 2026-12-10T03:12:00.000000Z [auth] alice / sudo :: sudo su
-  #02 2026-12-10T03:12:02.000000Z [web] bob / HTTP :: GET /admin
-  #03 2026-12-10T03:12:05.000000Z [auth] alice / exec :: whoami
+  #01 2023-12-09T23:12:00.000000Z [auth] alice / sudo :: sudo su
+  #02 2023-12-09T23:12:02.000000Z [web] bob / HTTP :: GET /admin
+  #03 2023-12-09T23:12:05.000000Z [auth] alice / exec :: whoami
+note: skew correction disabled; timestamps shown as raw values
+
+# 打开 --correct-skew 之后，web 源被判定慢 2 秒，两条 auth 事件保持原位：
+timeline-forge: 3 event(s)
+clock skews (seconds): web=-2.000, auth=+0.000
+  #01 2023-12-09T23:12:00.000000Z [auth] alice / sudo :: sudo su
+  #02 2023-12-09T23:12:00.000000Z [web] bob / HTTP :: GET /admin
+  #03 2023-12-09T23:12:05.000000Z [auth] alice / exec :: whoami
+note: clock skew estimated by first-event alignment; offsets listed under skews
 note: skew correction disabled; timestamps shown as raw values
 ```
 
